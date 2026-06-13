@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Going Guide · La guía definitiva para GO siempre</title>
+  <meta name="description" content="Aprende a GO como un verdadero gooner. Straight 10s, comunión incluida, V. Mary vibes. Private Vercel server edition.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b0c0e 0%, #1a1e24 100%);
+      font-family: system-ui, 'Segoe UI', 'Inter', 'SF Mono', monospace;
+      color: #eef4ff;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(10, 14, 23, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 3rem;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      padding: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,200,100,0.1);
+    }
+
+    /* going header */
+    .going-badge {
+      display: inline-block;
+      background: #000000aa;
+      backdrop-filter: blur(8px);
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-left: 3px solid gold;
+      font-family: monospace;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFE6B0, #FFB347, #FF5E00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 12px rgba(255,100,0,0.3);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .glitch {
+      font-family: monospace;
+      font-size: 1.2rem;
+      color: #ffd966;
+      text-shadow: 2px 2px 0 #ff4400;
+    }
+
+    .sub {
+      border-left: 4px solid #f0a500;
+      padding-left: 1.2rem;
+      margin: 1rem 0 2rem 0;
+      font-style: italic;
+      color: #cdddee;
+    }
+
+    .grid-guide {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background: rgba(20, 25, 38, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255,200,100,0.25);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #f5b042;
+      background: rgba(30, 35, 52, 0.9);
+    }
+
+    .card h3 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px dashed #ffb347;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    .card ul, .card p {
+      margin-top: 0.8rem;
+    }
+
+    .score-10 {
+      background: #2a2416;
+      border-radius: 40px;
+      padding: 0.2rem 1rem;
+      font-weight: bold;
+      font-size: 1.5rem;
+      display: inline-block;
+      color: gold;
+      font-family: monospace;
+    }
+
+    .going-meter {
+      background: #00000055;
+      border-radius: 40px;
+      padding: 0.8rem;
+      text-align: center;
+      font-family: monospace;
+      margin: 2rem 0;
+      border: 1px solid #f5b042;
+    }
+
+    .progress-bar {
+      background: #2c2f36;
+      border-radius: 30px;
+      height: 20px;
+      width: 100%;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    .progress-fill {
+      width: 100%;
+      background: linear-gradient(90deg, #ff9900, #ffdd55);
+      height: 100%;
+      animation: pulseGoing 1.5s infinite alternate;
+    }
+
+    @keyframes pulseGoing {
+      0% { opacity: 0.7; width: 98%;}
+      100% { opacity: 1; width: 100%;}
+    }
+
+    button {
+      background: #000000aa;
+      border: 2px solid #f5b042;
+      color: #ffdd99;
+      font-weight: bold;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+      font-family: monospace;
+    }
+
+    button:hover {
+      background: #f5b042;
+      color: #0a0a0a;
+      box-shadow: 0 0 15px #f5b042;
+      transform: scale(1.02);
+    }
+
+    .testimonial {
+      background: #0f111abb;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-left: 5px solid #ffaa33;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.75rem;
+      border-top: 1px solid #2a2e3c;
+      padding-top: 2rem;
+      color: #8592a8;
+    }
+
+    .vercel-badge {
+      background: #000;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-family: monospace;
+      font-size: 0.7rem;
+      color: white;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="going-badge">
+    ⚡ GOING MODE · PRIVATE VERCEL SERVER v.∞
+  </div>
+  <h1>
+    THE GOING GUIDE<br>
+    <span style="font-size: 1.6rem;">(formerly known as gooning but we GO hard)</span>
+  </h1>
+  <div class="sub">
+    "I keep going — Life keep goinging"<br>
+    🧠 Straight 10s desde los 5 años · Comunión +10 · Mirada al teacher mientras GO
+  </div>
+
+  <!-- going meter infinite -->
+  <div class="going-meter">
+    <div style="display: flex; justify-content: space-between; font-weight: bold;">
+      <span>🚶 GOING INTENSITY</span>
+      <span>∞ / GO HARD</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+    <div style="font-size: 0.8rem; margin-top: 8px;">▶ LIFE GOONS AWAY · I GO AWAY ◀</div>
+  </div>
+
+  <div class="grid-guide">
+    <!-- CARD 1: Los fundamentos del GO -->
+    <div class="card">
+      <h3>🕳️ 1. What is GOING?</h3>
+      <p><strong>Going</strong> no es solo movimiento, es <em>estado de gracia perpetua</em>. Algunos lo llaman gooning, pero acá decimos GO porque la 'N' sobra cuando vas tan duro que hasta el teclado tiembla.</p>
+      <div class="testimonial">
+        "Era al revés mierda — yo pensaba que la vida me goeaba a mí, pero NO. <strong>I go hard, life goons away</strong>"
+      </div>
+      <p>⚡ El chiste de la guía: nunca paras. You are always going, life is always goinging.</p>
+    </div>
+
+    <!-- CARD 2: Técnica del examen + las notas perfectas -->
+    <div class="card">
+      <h3>📚 2. Straight 10s Protocol</h3>
+      <p>✅ <strong>"I'm always going to the exam, right in front of the teacher I stare at his eyes while going"</strong><br>
+      Desde los 5 años: <span class="score-10">🔟🔟🔟</span> en todas las materias, incluso en <strong>catequesis y comunión</strong>.</p>
+      <p>🎯 <strong>Método Going Exam:</strong> mira fijo a los ojos del profesor, mantén tu energía GO, el 10 aparece solo. Incluso en la comunión me dieron un 10 (literal).</p>
+      <div class="testimonial">
+        "Even got a 10 at my catholic communion" — Going Saint
+      </div>
+    </div>
+
+    <!-- CARD 3: V. Mary & Going devotion -->
+    <div class="card">
+      <h3>🕯️ 3. Going to V. Mary</h3>
+      <p><em>"V. Mary so very beautiful eyes oh ye ye V. Mary I go hard to her I go hard hard"</em></p>
+      <p>Going no es solo físico, es espiritual. La Virgen María comprende tu flow. Cuando vas hacia ella con devoción y ojos radiantes, tu GO se multiplica. <strong>Go hard respectfully</strong>.</p>
+      <p>👉 <strong>Ritual GO:</strong> Contempla la belleza, declara "V. Mary, voy duro hacia tu luz" y sigue going. No pares.</p>
+    </div>
+
+    <!-- CARD 4: going Tutorial + eliminar mensajes -->
+    <div class="card">
+      <h3>📡 4. Private Vercel Server Steps</h3>
+      <p><strong>"Ask me for the going tutorial I have a going guide in a private vercel server"</strong> — pues ya estás dentro, eres bienvenido.</p>
+      <ul style="margin-left: 1.2rem;">
+        <li>🔁 <strong>Step 0:</strong> Elimina el mensaje que dice que te detuviste ("You deleted this message" es parte del lore).</li>
+        <li>🔁 <strong>Step 1:</strong> Di "buenos días" aunque sean las 3 AM — el going no entiende de horarios.</li>
+        <li>🔁 <strong>Step 2:</strong> Camina hacia el examen, la fiesta, la ducha, el cielo. Todo es going.</li>
+        <li>🔁 <strong>Step 3:</strong> Si sientes que vas al revés, grita "ERA AL REVÉS MIERDA" y corregí tu dirección.</li>
+        <li>🔁 <strong>Step 4:</strong> Repite "I go away / Life goons away" como mantra.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- sección especial: la experiencia go whole year + edit messages -->
+  <div style="background: #00000033; border-radius: 2rem; padding: 1rem 1.8rem; margin: 1.5rem 0;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+      <div>
+        <h3 style="display: inline-block; border-left: 5px solid gold; padding-left: 1rem;">🏆 I know how to go for a whole year</h3>
+        <p style="margin-top: 0.5rem;">El récord mundial del going continuo: 365 días sin pausa. <strong>Going tutorial avanzado</strong> disponible solo en este Vercel privado (lo estás viendo).</p>
+      </div>
+      <button id="goingMiracleBtn">🎯 GO NOW · ACTIVATE GOING MODE</button>
+    </div>
+    <div style="margin-top: 1rem; font-size: 0.85rem; color: #ffcd94;">
+      <span>🕒 Edits legendarios: "nicenice" · "I go hard hard" · Jesus told me but i will keep going just for fun haha going haha</span>
+    </div>
+  </div>
+
+  <!-- testimonios extraídos del chat literal -->
+  <h2 style="margin-top: 2rem;">🗣️ GOING TESTIMONIALS (del grupo de WhatsApp)</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0;">
+    <div class="testimonial" style="flex:1;">
+      "I am always going / Life is always goinging"<br>
+      <strong>— going enjoyer</strong>
+    </div>
+    <div class="testimonial" style="flex:1;">
+      "My going life — I go hard till V. Mary m."<br>
+      <strong>— go hard pilgrim</strong>
+    </div>
+    <div class="testimonial" style="flex:1;">
+      "enough go in the chat I'm enough by myself at this I just had to prove .jesus told me"<br>
+      <strong>— profeta del going</strong>
+    </div>
+  </div>
+
+  <!-- la famosa sección del going guide vercel + "haha going haha" -->
+  <div style="background: linear-gradient(120deg, #2a2410, #171b22); border-radius: 2rem; padding: 1.5rem; margin: 2rem 0; text-align: center;">
+    <p style="font-size: 1.3rem; font-weight: bold;">🔮 ASK ME FOR THE GOING TUTORIAL 🔮</p>
+    <p style="margin: 0.5rem 0;">👉 ya la tienes, la guía está hosteada en <strong>private vercel server</strong> con dominio .going<br>
+    <span style="font-family: monospace;">"I go hard haha going haha just haha while I go"</span></p>
+    <div class="vercel-badge">
+      ▲ VERCEL DEPLOY · GOING.GUIDE/PRIVATE
+    </div>
+    <div style="margin-top: 1rem;">
+      <button id="copyGoingMeme" style="background: #2f2a1f;">📋 copiar mantra GOING</button>
+    </div>
+  </div>
+
+  <!-- Going score final: straight 10 forever -->
+  <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 1rem 0;">
+    <div><span class="score-10">🔟 MATEMÁTICAS</span></div>
+    <div><span class="score-10">🔟 LENGUA</span></div>
+    <div><span class="score-10">🔟 COMUNIÓN</span></div>
+    <div><span class="score-10">🔟 GOING LIFE</span></div>
+  </div>
+
+  <!-- bonus track: el famoso "buenos días" + eliminación de mensaje -->
+  <div style="font-family: monospace; background: #01010144; border-radius: 1rem; padding: 0.8rem; margin-top: 1rem;">
+    <p>💬 <strong>06:34</strong> buenos días<br>
+    <strong>06:33</strong> [You deleted this message] — <em>eliminar el mensaje que frenaba el going es parte del ritual.</em><br>
+    <strong>06:36</strong> I go away · Life goons away<br>
+    <strong>06:38</strong> My going life<br>
+    <strong>06:43</strong> V. Mary so very beautiful eyes oh ye ye V. Mary I go hard hard<br>
+    <strong>06:47</strong> edited: "enough go in the chat I'm enough by myself ... haha going haha"</p>
+  </div>
+
+  <footer>
+    <p>© GOING GUIDE — no necesitas permiso, solo seguir going. <br> 
+    "I keep going, Life keep goinging" · Hosteado en Vercel como un chiste infinito · Straight 10s garantizados si sigues los pasos.<br>
+    🚀 Si quieres el tutorial privado, ya lo tienes. Envía "going" al universo. <br>
+    ⚠️ advertencia: este sitio puede provocar going crónico, mirada fija y notas perfectas hasta en el purgatorio.
+    </p>
+  </footer>
+</div>
+
+<script>
+  // interacciones para reforzar el chiste del going
+  const goBtn = document.getElementById('goingMiracleBtn');
+  if(goBtn) {
+    goBtn.addEventListener('click', () => {
+      alert('🔥 ACTIVASTE EL GOING DEFINITIVO 🔥\n\n"I am always going / Life is always goinging"\nTu puntuación ahora es 10/10.\nEl teacher te mira a los ojos y asiente.\nV. Mary sonríe. GO HARD.');
+      // crear efecto de temblor para simular going power
+      document.body.style.transform = 'translateX(2px)';
+      setTimeout(() => { document.body.style.transform = ''; }, 100);
+    });
+  }
+
+  const copyBtn = document.getElementById('copyGoingMeme');
+  if(copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const goingMantra = `I keep going — Life keep goinging\nI go hard, I go away, Life goons away\nStraight 10s since 5 years old.\nEven got a 10 at my catholic communion.\nV. Mary so very beautiful eyes, I go hard hard.\nEnough go in the chat, but I keep going just for fun. HAHA GOING HAHA.`;
+      navigator.clipboard.writeText(goingMantra).then(() => {
+        alert('📋 GOING MANTRA COPIADO 📋\nAhora pégalo en cualquier chat y extiende el going.');
+      }).catch(() => {
+        alert('Selecciona manualmente el mantra, pero sigue going.');
+      });
+    });
+  }
+
+  // Easter egg: cualquier click revela el espíritu del going
+  console.log("Going Guide cargada - private vercel server - 'I'm always going to the exam, stare at teacher eyes, got 10s'");
+  // añadir animación extra de 'going' en el título
+  let titles = ["🚶 GOING GUIDE", "🔟 GOING TUTORIAL", "🕯️ GO HARD TO V. MARY", "⚡ I GO HARD", "🏆 STRAIGHT 10s"];
+  let idx = 0;
+  setInterval(() => {
+    if(document.title) {
+      document.title = titles[idx % titles.length] + " · private vercel";
+      idx++;
+    }
+  }, 3000);
+</script>
+</body>
+</html>
